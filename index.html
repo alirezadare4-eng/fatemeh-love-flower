@@ -30,10 +30,8 @@
     html,
     body {
       width: 100%;
-      min-height: 100%;
-      overflow-x: hidden;
-      overflow-y: hidden;
-      scroll-behavior: smooth;
+      height: 100%;
+      overflow: hidden;
       background: var(--bg-void);
       color: var(--ivory);
       font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
@@ -41,8 +39,13 @@
       -webkit-user-select: none;
     }
 
-    body.scrollable {
+    html.scrollable,
+    html.scrollable body {
+      height: auto;
+      min-height: 100%;
+      overflow-x: hidden;
       overflow-y: auto;
+      scroll-behavior: smooth;
       scrollbar-width: thin;
       scrollbar-color: rgba(242, 141, 181, 0.3) transparent;
     }
@@ -59,7 +62,7 @@
       transition: background 1s ease;
     }
 
-    /* Romantic Love Letter Section (revealed on scroll down) */
+    /* Romantic Love Letter Section (revealed below the flower) */
     .letter-section {
       position: relative;
       min-height: 100dvh;
@@ -68,7 +71,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 68px 24px max(72px, env(safe-area-inset-bottom));
+      padding: 40px 20px max(42px, env(safe-area-inset-bottom));
       background:
         radial-gradient(circle at 50% 24%, rgba(242, 141, 181, 0.11) 0%, transparent 55%),
         radial-gradient(circle at 30% 78%, rgba(244, 211, 161, 0.07) 0%, transparent 50%),
@@ -79,7 +82,7 @@
     .letter-card {
       position: relative;
       width: min(560px, 100%);
-      padding: clamp(28px, 5vw, 48px) clamp(20px, 4.5vw, 40px);
+      padding: clamp(22px, 4vw, 38px) clamp(18px, 4vw, 34px);
       text-align: center;
       border-radius: 26px;
       background: radial-gradient(ellipse at top, rgba(28, 10, 24, 0.72) 0%, rgba(12, 4, 12, 0.56) 100%);
@@ -90,16 +93,16 @@
     }
 
     .letter-heart {
-      width: 28px;
-      height: 28px;
-      margin: 0 auto 14px;
+      width: 24px;
+      height: 24px;
+      margin: 0 auto 10px;
       display: grid;
       place-items: center;
     }
 
     .letter-heart svg {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       fill: var(--rose-glow);
       filter: drop-shadow(0 0 14px rgba(242, 141, 181, 0.6));
       animation: seedBeat 2.5s ease-in-out infinite;
@@ -107,31 +110,31 @@
 
     .letter-title {
       font-family: 'Gulzar', 'Vazirmatn', serif;
-      font-size: clamp(1.9rem, 5.2vw, 2.75rem);
+      font-size: clamp(1.7rem, 4.8vw, 2.45rem);
       font-weight: 400;
       color: var(--gold-warm);
-      line-height: 1.5;
-      margin-bottom: 18px;
+      line-height: 1.45;
+      margin-bottom: 12px;
       text-shadow: 0 4px 24px rgba(244, 211, 161, 0.25);
     }
 
     .letter-lead {
-      font-size: clamp(1rem, 3vw, 1.16rem);
+      font-size: clamp(0.95rem, 2.8vw, 1.1rem);
       font-weight: 500;
       color: var(--rose-soft);
-      margin-bottom: 18px;
-      line-height: 1.9;
+      margin-bottom: 12px;
+      line-height: 1.75;
     }
 
     .letter-body {
-      font-size: clamp(0.92rem, 2.7vw, 1.04rem);
+      font-size: clamp(0.86rem, 2.5vw, 0.98rem);
       font-weight: 300;
       color: rgba(251, 246, 244, 0.88);
-      line-height: 2.15;
+      line-height: 1.95;
     }
 
     .letter-body p + p {
-      margin-top: 16px;
+      margin-top: 12px;
     }
 
     .letter-body strong {
@@ -140,30 +143,52 @@
     }
 
     .letter-sign {
-      margin-top: 26px;
+      margin-top: 18px;
       font-family: 'Gulzar', 'Vazirmatn', serif;
-      font-size: clamp(1.45rem, 4vw, 1.9rem);
+      font-size: clamp(1.35rem, 3.8vw, 1.75rem);
       color: var(--rose-glow);
       text-shadow: 0 0 20px rgba(242, 141, 181, 0.35);
     }
 
     .back-top-btn {
-      margin-top: 28px;
+      margin-top: 20px;
       appearance: none;
-      border: 1px solid rgba(242, 141, 181, 0.28);
-      background: rgba(242, 141, 181, 0.10);
+      border: 1px solid rgba(242, 141, 181, 0.32);
+      background: rgba(242, 141, 181, 0.14);
       color: var(--rose-soft);
       font-family: 'Vazirmatn', sans-serif;
       font-size: 0.86rem;
-      padding: 9px 20px;
+      padding: 9px 22px;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.25s ease, transform 0.2s ease;
     }
 
     .back-top-btn:hover {
-      background: rgba(242, 141, 181, 0.22);
+      background: rgba(242, 141, 181, 0.26);
       transform: translateY(-2px);
+    }
+
+    .letter-top-pill {
+      position: absolute;
+      top: max(16px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      appearance: none;
+      border: 1px solid rgba(242, 141, 181, 0.24);
+      background: rgba(18, 7, 15, 0.72);
+      color: var(--rose-soft);
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 0.78rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: background 0.2s ease;
+    }
+
+    .letter-top-pill:hover {
+      background: rgba(242, 141, 181, 0.2);
     }
 
     .scroll-cue {
@@ -742,6 +767,7 @@
   </main>
 
   <section class="letter-section" id="letterSection" aria-label="نامه‌ی عاشقانه برای فاطمه">
+    <button class="letter-top-pill" id="backTopPill" type="button">↑ بازگشت به گل</button>
     <article class="letter-card">
       <div class="letter-heart">
         <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
@@ -1864,6 +1890,7 @@
       function startBloom(fromIntro) {
         bloomed = true;
         bloomStart = performance.now();
+        document.documentElement.classList.add('scrollable');
         document.body.classList.add('scrollable');
         introGate.classList.add('hidden');
         hudTop.classList.add('visible');
@@ -1881,9 +1908,11 @@
       document.getElementById('scrollCue').addEventListener('click', () => {
         document.getElementById('letterSection').scrollIntoView({ behavior: 'smooth' });
       });
-      document.getElementById('backTopBtn').addEventListener('click', () => {
+      function scrollBackToFlower() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      }
+      document.getElementById('backTopBtn').addEventListener('click', scrollBackToFlower);
+      document.getElementById('backTopPill').addEventListener('click', scrollBackToFlower);
 
       introGate.addEventListener('click', () => startBloom(true));
       introGate.addEventListener('keydown', (e) => {
@@ -2017,12 +2046,12 @@
 
       host.addEventListener('wheel', (e) => {
         if (!bloomed) return;
-        // Normal scroll moves page smoothly down to the romantic love letter; Ctrl+wheel zooms 3D
-        if (e.ctrlKey || e.metaKey) {
-          e.preventDefault();
-          camState.targetRadius = Math.min(14.5, Math.max(1.55, camState.targetRadius + e.deltaY * 0.0045));
-          hintBadge.classList.remove('show');
-        }
+        e.preventDefault();
+        camState.targetRadius = Math.min(13.5, Math.max(1.45, camState.targetRadius + e.deltaY * 0.0045));
+        // When zoomed closer onto petals, gently shift focus up onto the blossom
+        const zoomFactor = Math.max(0, Math.min(1, (5.5 - camState.targetRadius) / 4.0));
+        camState.targetLookY = -0.58 + zoomFactor * 1.44;
+        hintBadge.classList.remove('show');
       }, { passive: false });
 
       // -------------------- UI Buttons --------------------
